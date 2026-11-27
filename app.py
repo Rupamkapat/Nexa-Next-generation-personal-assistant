@@ -51,9 +51,19 @@ if user_message:
     # get the AI response from webhook
     response_data = response.json()
     
-    # Safely get the output, or provide a default error message
-    ai_response = response_data.get("output", "Sorry, I couldn't understand the response from n8n.")
-    
+    # Check if n8n returned a list (which it usually does) or a dictionary
+    if isinstance(response_data, list):
+        # If it's a list, grab the first item, then get the 'output' key
+        ai_response = response_data[0].get("output", "No output found in list")
+    elif isinstance(response_data, dict):
+        # If it's a dictionary, just get the 'output' key
+        ai_response = response_data.get("output", "No output found in dict")
+    else:
+        ai_response = "Unexpected data format from n8n."
+
+    # Final safety check
+    if not ai_response:
+        ai_response = "No response received."    
     # If it's still None or empty, force it to a string
     if not ai_response:
         ai_response = "No response received."    # display the AI response in chat
