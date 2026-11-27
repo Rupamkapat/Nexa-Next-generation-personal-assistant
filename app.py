@@ -48,8 +48,15 @@ if user_message:
     
     # get the AI response from webhook
     
-    ai_response = response.json()["output"]
-    # display the AI response in chat
+    # get the AI response from webhook
+    response_data = response.json()
+    
+    # Safely get the output, or provide a default error message
+    ai_response = response_data.get("output", "Sorry, I couldn't understand the response from n8n.")
+    
+    # If it's still None or empty, force it to a string
+    if not ai_response:
+        ai_response = "No response received."    # display the AI response in chat
     with st.chat_message("assistant"):
         st.markdown(ai_response)
         # append the AI response to message history
