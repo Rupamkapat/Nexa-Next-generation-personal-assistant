@@ -42,13 +42,13 @@ if user_message:
     
     # send the user message to the n8n webhook
     response = requests.post(
-        "http://localhost:5678/webhook/6be4ae4d-ead7-4cb8-85fe-c2bb3bec1e91",  # replace with your n8n webhook URL
+       "https://rkn8n5.app.n8n.cloud/webhook/ef55f48a-b4a6-4518-a045-832ee00fd812",  # replace with your n8n webhook URL
         json={"message": user_message}
     )
     
     # get the AI response from webhook
-    ai_response = response.json()[0]["output"]
     
+    ai_response = response.json()["output"]
     # display the AI response in chat
     with st.chat_message("assistant"):
         st.markdown(ai_response)
